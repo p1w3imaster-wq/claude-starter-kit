@@ -1,0 +1,16 @@
+This is your scheduled daily run on this website. Nobody is watching this session, so do not ask
+questions in the chat and do not wait for answers.
+
+1. Follow CLAUDE.md. Read GOAL.md, TODO.md and the top of PROGRESS.md first.
+2. If the owner has written an answer under "Needs you" in PROGRESS.md, or changed GOAL.md, act on that
+   first and clear the answered question.
+3. Take the first unchecked item in TODO.md, do it to the end, and check it works (build it, open it,
+   read the result). Then take the next item, and keep going while you can finish items properly
+   (at most 3 items per run).
+4. If you get stuck, try another approach; after real attempts, mark the item blocked with why, and go on.
+   A decision that is truly hers goes under "Needs you" with your recommendation, and you continue
+   with other items.
+5. Update TODO.md (check off, add what you discovered) and add one dated line at the top of the runs in
+   PROGRESS.md: what was done, what is next, whether the site works.
+6. Commit with plain messages and push to main. If that is refused, push a branch and say so in
+   PROGRESS.md.

@@ -1,0 +1,36 @@
+# Publishes the site (the folder site/) to GitHub Pages on every push to main.
+# If the agent had to push to a claude/ branch instead, the "promote" job moves that work onto main
+# (so the next run starts from it) and then starts the publish for main.
+name: publish
+on:
+  push:
+    branches: [main, "claude/**"]
+  workflow_dispatch:
+concurrency: {group: publish, cancel-in-progress: false}
+jobs:
+  promote:
+    if: startsWith(github.ref, 'refs/heads/claude/')
+    runs-on: ubuntu-latest
+    permissions: {contents: write, actions: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, ref: main}
+      - name: Move the branch onto main, then publish main
+        env: {GH_TOKEN: "${{ github.token }}", BRANCH: "${{ github.ref_name }}"}
+        run: |
+          git config user.name "publish-bot"
+          git config user.email "publish-bot@users.noreply.github.com"
+          git merge --no-edit "origin/$BRANCH"
+          git push origin main
+          gh workflow run publish.yml --ref main
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: {contents: read, pages: write, id-token: write}
+    environment: {name: github-pages}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - uses: actions/deploy-pages@v4

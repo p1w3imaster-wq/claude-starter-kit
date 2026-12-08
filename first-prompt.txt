@@ -1,0 +1,1 @@
+Please read HANDOFF.md and set up my website project. What I want: a simple website for my home bakery, with my cakes, my prices and how to order.
