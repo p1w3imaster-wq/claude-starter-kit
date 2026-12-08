@@ -173,8 +173,10 @@ ideas there), or on fixing anything broken.
 
 ````yaml
 # Publishes the site (the folder site/) to GitHub Pages on every push to main.
-# If the agent had to push to a claude/ branch instead, the "promote" job moves that work onto main
-# (so the next run starts from it) and then starts the publish for main.
+# Until publishing is switched on (Settings -> Pages -> Source: GitHub Actions), it skips with a note
+# instead of failing, and it never runs in the template itself.
+# If the agent had to push to a claude/ branch, the "promote" job moves that work onto main (so the
+# next run starts from it) and then starts the publish for main.
 name: publish
 on:
   push:
@@ -182,7 +184,25 @@ on:
   workflow_dispatch:
 concurrency: {group: publish, cancel-in-progress: false}
 jobs:
+  check:
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    permissions: {pages: read}
+    outputs:
+      on: ${{ steps.pages.outputs.on }}
+    steps:
+      - id: pages
+        name: Is publishing switched on?
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --silent 2>/dev/null; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Publishing is not switched on yet. In Settings, open Pages and choose GitHub Actions as the Source. Nothing is wrong."
+          fi
   promote:
+    needs: check
     if: startsWith(github.ref, 'refs/heads/claude/')
     runs-on: ubuntu-latest
     permissions: {contents: write, actions: write}
@@ -190,15 +210,16 @@ jobs:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0, ref: main}
       - name: Move the branch onto main, then publish main
-        env: {GH_TOKEN: "${{ github.token }}", BRANCH: "${{ github.ref_name }}"}
+        env: {GH_TOKEN: "${{ github.token }}", BRANCH: "${{ github.ref_name }}", PAGES_ON: "${{ needs.check.outputs.on }}"}
         run: |
           git config user.name "publish-bot"
           git config user.email "publish-bot@users.noreply.github.com"
           git merge --no-edit "origin/$BRANCH"
           git push origin main
-          gh workflow run publish.yml --ref main
+          if [ "$PAGES_ON" = "true" ]; then gh workflow run publish.yml --ref main; fi
   deploy:
-    if: github.ref == 'refs/heads/main'
+    needs: check
+    if: github.ref == 'refs/heads/main' && needs.check.outputs.on == 'true'
     runs-on: ubuntu-latest
     permissions: {contents: read, pages: write, id-token: write}
     environment: {name: github-pages}
