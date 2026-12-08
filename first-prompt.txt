@@ -1,1 +1,1 @@
-Please read HANDOFF.md and set up my website project. What I want: a simple website for my home bakery, with my cakes, my prices and how to order.
+Please read SETUP.md and set up my project. What I want to build: a weekly meal planner that suggests dinners from what I like and makes my shopping list.

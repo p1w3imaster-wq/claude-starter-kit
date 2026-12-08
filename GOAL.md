@@ -1,17 +1,17 @@
 # Goal
 
-**What the site is for:** <one or two sentences, in her words>
+**What I want to build:** <one or two sentences, in the owner's words>
 
-**Who visits it:** <who, and what they should do or feel>
+**Who it is for:** <who uses it or reads it, and what they should be able to do>
 
-**Pages:** <list>
+**What it includes:** <the main parts>
 
-**Style:** <colours, mood, examples she likes>
+**Must have / must not:** <wishes and limits: look, tools, time, money, privacy>
 
 ## Done means
-- [ ] Every page above exists, has real content (no "lorem ipsum") and works on a phone.
-- [ ] The site is live at its public address and loads in under 3 seconds.
-- [ ] <anything else she said must be true>
+- [ ] <something anyone can check, e.g. "it runs on my laptop and turns a sample file into a summary">
+- [ ] <another checkable thing>
+- [ ] I can use it (or read it) without help, following the short instructions it comes with.
 
 ## Open questions
 (none yet)

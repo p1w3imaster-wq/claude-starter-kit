@@ -1,36 +1,41 @@
-# Your website, built by Claude
+# A starter kit for Claude Code
 
-This is a starting point. Claude builds your website from it and keeps improving it every morning, by
-itself, even when your phone and laptop are off.
+This gives Claude Code a steady way of working on **any project** (a small tool, a study, a document, a
+website, …): it writes down your goal, keeps a handoff, a to-do list and a progress diary, picks up where
+it left off every time, checks its own work, says plainly what it did not check, and asks you only when it
+really needs you.
 
-## Make your own copy (one tap)
+## Make your own copy
 
-You need a free GitHub account, and you must be signed in. No account? Do Part 2 of the guide first.
+You need a free GitHub account, and you must be signed in.
 
-1. Tap this link: **[Make my website project](https://github.com/new?template_name=website-helper-kit&template_owner=p1w3imaster-wq&name=my-website&visibility=public)**. (If GitHub asks you to sign in, sign in. It
-   brings you back by itself.)
-2. You see **Create a new repository**, with the name **my-website** and **Public** already chosen.
-   (Free websites on GitHub need a public project. People can see your website and these notes, but
-   never your passwords.)
-3. Scroll down and tap **Create repository**.
+1. Tap **[Make my project](https://github.com/new?template_name=claude-starter-kit&template_owner=p1w3imaster-wq&name=my-project&visibility=private)**. (If GitHub asks you to sign in, sign in: it brings you back.)
+2. You see **Create a new repository**, named **my-project**, **Private**. Tap **Create repository**.
+   (A website you want online for free needs **Public** later; see the guide.)
 
-(On a laptop you can also tap **Use this template** at the top of this page, then **Create a new
-repository**.)
+On a laptop you can also tap **Use this template** at the top of this page.
 
-You now have your own copy, called `my-website`.
+**No GitHub?** You don't need it: download this project (**Code → Download ZIP**), put the files in a
+folder on your computer, and open Claude Code in that folder.
 
-## Then
+## Then tell Claude what you want
 
-Follow the guide you were given from **Part 4 (step 16)** to the end (steps 16 to 30). Until you switch
-on publishing, GitHub's Actions tab shows a note "Publishing is not switched on yet": that's expected. Those steps
-switch on publishing, connect GitHub to Claude, give you the message to copy, and set up the morning run
-(with **Sonnet** as the model, if you see a model choice).
+Open Claude Code on your project (claude.ai/code, or the Claude desktop app) and send:
+
+```
+Please read SETUP.md and set up my project. What I want to build: <say it in your own words>
+```
+
+Later, open it again and type **continue**. For work while you are away, see `daily-run-prompt.txt`
+(a daily routine at claude.ai/code/routines).
 
 ## What the files are
 
-- `HANDOFF.md`: the instructions Claude reads first. You don't need to read it.
-- `CLAUDE.md`: how Claude works on your project every day.
-- `GOAL.md`: what your website is for and what "done" means. Claude fills it in with you.
-- `TODO.md`: Claude's next steps.
-- `PROGRESS.md`: one line per day about what Claude did. Questions for you are at the top, under
-  **"Needs you"**.
+- `SETUP.md`: the first-time instructions Claude reads. You don't need to read it.
+- `CLAUDE.md`: how Claude works on your project, every time.
+- `GOAL.md`: what you want and what "done" means. Claude fills it in with you.
+- `HANDOFF.md`: where the project stands, so the next session can carry on.
+- `TODO.md`: the next small steps.
+- `PROGRESS.md`: what works now, what is next, and questions for you under **"Needs you"**; then one line
+  per session.
+- `recipes/`: extra notes for some kinds of project (website, tool, study, document).
